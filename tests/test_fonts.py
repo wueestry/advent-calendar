@@ -37,6 +37,22 @@ def test_stylesheet_declares_bundled_nerdfont_fallback(client: FlaskClient) -> N
     assert '"Nerd Font Symbols",' in css
 
 
+def test_stylesheet_declares_bundled_display_font(client: FlaskClient) -> None:
+    css = client.get("/static/style.css").get_data(as_text=True)
+
+    assert 'font-family: "Henny Penny";' in css
+    assert 'url("fonts/HennyPenny-Regular.woff2") format("woff2")' in css
+
+
+def test_bundled_display_font_is_served_and_cached(client: FlaskClient) -> None:
+    response = client.get("/static/fonts/HennyPenny-Regular.woff2")
+
+    assert response.status_code == 200
+    assert response.data[:4] == b"wOF2"
+    assert "public" in response.headers["Cache-Control"]
+    assert "immutable" in response.headers["Cache-Control"]
+
+
 def test_bundled_nerdfont_is_served_and_cached(client: FlaskClient) -> None:
     response = client.get("/static/fonts/SymbolsNerdFont-Regular.woff2")
 

@@ -18,6 +18,15 @@ docker compose up --build
 ENABLE_DEBUG=True docker compose up --build
 ```
 
+## Frontend
+
+The interface is server-rendered and uses a self-hosted **Henny Penny** display
+font (SIL OFL; see `src/advent_calendar/static/fonts/OFL-HennyPenny.txt`),
+original star and snow-drift SVGs, and a small canvas snow animation. The visual
+direction is inspired by [tlcoles/adventCalendar](https://github.com/tlcoles/adventCalendar)
+and [HenniePenny/adventCalendar2025](https://github.com/HenniePenny/adventCalendar2025).
+Door media, date gating, authentication, and session handling remain server-side.
+
 ## Configuration
 
 Copy `.env.example` to `.env` or set environment variables:

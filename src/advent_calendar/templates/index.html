@@ -7,40 +7,51 @@
     <p class="hero-eyebrow">24 Türchen · Dezember {{ calendar_year }}</p>
     <h1>Adventskalender {{ calendar_year }}</h1>
     <p class="subtitle">
-      Heute ist <strong>{{ today_label }}</strong>. Jede Tür öffnet sich an ihrem
-      Dezembertag und bleibt danach geöffnet.
+      <span>Heute ist der <strong>{{ today_label }}</strong>.</span>
+      <span>Jede Tür öffnet sich an ihrem Dezembertag und bleibt danach geöffnet.</span>
     </p>
   </section>
 
   <section class="doors-grid" aria-label="Türchen des Adventskalenders">
     {% for item in door_items %}
       {% set door = item.door %}
-      {% if item.is_open %}
-        <a
-          href="{{ url_for('calendar.door_detail', suid=door.suid) }}"
-          class="door-card door-open"
-          data-day="{{ door.day }}"
-          data-suid="{{ door.suid }}"
-        >
-          <span class="door-number">{{ door.day }}</span>
-          <span class="door-status">Offen</span>
-          <span class="door-title">{{ door.title }}</span>
-          <span class="door-cta">Türchen öffnen <span aria-hidden="true">→</span></span>
-        </a>
-      {% else %}
-        <div
-          class="door-card door-locked"
-          data-day="{{ door.day }}"
-          aria-disabled="true"
-        >
-          <span class="door-number">{{ door.day }}</span>
-          <span class="door-status">
-            <span class="lock-icon" aria-hidden="true"></span>
-            Verschlossen
+      <a
+        href="{{ url_for('calendar.door_detail', suid=door.suid) }}"
+        class="door-card {% if item.is_open %}door-card--open{% else %}door-card--locked{% endif %}{% if item.is_today %} door-card--today{% endif %}{% if item.is_open and item.preview_image_url %} door-card--has-image{% elif item.is_open and (door.video or door.youtube_embed) %} door-card--has-video{% elif item.is_open %} door-card--has-text{% endif %}"
+        data-day="{{ door.day }}"
+        data-suid="{{ door.suid }}"
+      >
+        {% if item.is_open and item.preview_image_url %}
+          <img
+            class="door-preview"
+            src="{{ item.preview_image_url }}"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+        {% endif %}
+
+        <span class="door-number" aria-hidden="true">{{ door.day }}</span>
+
+        {% if item.is_open and not item.preview_image_url %}
+          <span class="door-text" aria-hidden="true">{{ door.title }}</span>
+        {% endif %}
+
+        {% if item.is_today %}
+          <span class="door-today">Heute</span>
+        {% endif %}
+
+        {% if item.is_open %}
+          <span class="door-mark" aria-hidden="true">
+            {%- if item.preview_image_url -%}&#10003;{%- elif door.video or door.youtube_embed -%}&#9654;&#65038;{%- else -%}&#10003;{%- endif -%}
           </span>
-          <span class="door-unlock-hint">Öffnet am {{ item.unlock_label }}</span>
-        </div>
-      {% endif %}
+          <span class="sr-only">Tür {{ door.day }}. Offen: {{ door.title }}.</span>
+        {% else %}
+          <span class="lock-icon" aria-hidden="true"></span>
+          <span class="sr-only">Tür {{ door.day }}. Verschlossen. Öffnet am {{ item.unlock_label }}.</span>
+        {% endif %}
+      </a>
     {% endfor %}
   </section>
 {% endblock %}

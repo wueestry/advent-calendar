@@ -200,3 +200,26 @@ def test_index_is_localized_in_swiss_german() -> None:
     assert "4. Dezember 2026" in page
     assert "Öffnet am 24. Dezember" in page
     assert "Verschlossen" in page
+
+
+def test_index_marks_today_and_previews_open_image_doors() -> None:
+    app = create_app(
+        {
+            "TESTING": True,
+            "APP_USERNAME": "santa",
+            "APP_PASSWORD": "secret-password",
+            "CALENDAR_YEAR": 2026,
+            "CURRENT_DATE": date(2026, 12, 1),
+            "ENABLE_DEBUG": False,
+        }
+    )
+    client = app.test_client()
+    login(client)
+
+    page = client.get("/").get_data(as_text=True)
+    door1 = get_door_by_day(1)
+    assert door1 is not None and door1.image is not None
+    assert "door-card--today" in page
+    assert "door-card--has-image" in page
+    assert "door-card--locked" in page
+    assert f"/door/{door1.suid}/media/{door1.image}" in page

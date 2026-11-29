@@ -3,7 +3,15 @@
 {% block title %}Tür {{ door.day }}: {{ door.title }} — Adventskalender{% endblock %}
 
 {% block content %}
-  <article class="door-detail-card">
+  <article class="door-detail-card" data-day="{{ door.day }}">
+    <a
+      href="{{ url_for('calendar.index') }}"
+      class="door-detail-close"
+      aria-label="Zurück zum Adventskalender"
+    >
+      <span aria-hidden="true">×</span>
+    </a>
+
     <div class="door-detail-header">
       <span class="door-badge">Tür Nr. {{ door.day }}</span>
       <h1>{{ door.title }}</h1>
@@ -16,7 +24,6 @@
           <img
             src="{{ image_url }}"
             alt="{{ door.image_alt or door.title }}"
-            loading="lazy"
             decoding="async"
           />
         </figure>
@@ -46,7 +53,7 @@
     </div>
 
     <div class="door-detail-footer">
-      <a href="{{ url_for('calendar.index') }}" class="btn btn-secondary">
+      <a href="{{ url_for('calendar.index') }}" class="btn btn-primary">
         <span aria-hidden="true">←</span> Zurück zum Adventskalender
       </a>
     </div>

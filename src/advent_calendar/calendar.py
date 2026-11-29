@@ -97,17 +97,22 @@ def index() -> Any:
     door_items = []
     for door in DOORS:
         unlock_date = unlock_date_for_day(door.day, year=year)
+        is_open = is_door_openable(
+            door.day,
+            today=today,
+            enable_debug=debug_active,
+            year=year,
+        )
         door_items.append(
             {
                 "door": door,
-                "is_open": is_door_openable(
-                    door.day,
-                    today=today,
-                    enable_debug=debug_active,
-                    year=year,
-                ),
+                "is_open": is_open,
+                "is_today": unlock_date == today,
                 "unlock_date": unlock_date,
                 "unlock_label": format_day_month_de(unlock_date),
+                "preview_image_url": resolve_door_media_url(door.suid, door.image)
+                if is_open
+                else None,
             }
         )
 
