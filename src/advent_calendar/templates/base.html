@@ -4,12 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="theme-color" content="#172a43" />
     <meta
       name="description"
       content="Ein festlich gestalteter Adventskalender mit 24 Türchen."
     />
     <title>{% block title %}Adventskalender{% endblock %}</title>
+    <link
+      rel="preload"
+      href="{{ url_for('static', filename='fonts/HennyPenny-Regular.woff2') }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css', v=asset_version) }}"
@@ -23,6 +30,8 @@
   <body
     {% if session.get("authenticated") %}data-session-timeout="{{ session_timeout }}" data-session-warning="{{ session_warning }}"{% endif %}
   >
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
     <header class="site-header">
@@ -33,7 +42,7 @@
         </a>
         <div class="header-meta">
           {% if debug_enabled %}
-            <span class="badge badge-debug">DEBUG-MODUS (ENABLE_DEBUG=True)</span>
+            <span class="badge badge-debug">DEBUG-MODUS</span>
           {% endif %}
           {% if session.get("authenticated") %}
             <span class="user-pill">
@@ -91,5 +100,9 @@
         defer
       ></script>
     {% endif %}
+    <script
+      src="{{ url_for('static', filename='snow.js', v=asset_version) }}"
+      defer
+    ></script>
   </body>
 </html>

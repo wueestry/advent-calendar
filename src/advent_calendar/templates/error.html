@@ -4,7 +4,10 @@
 
 {% block content %}
   <section class="error-card">
-    <p class="error-code">{{ error_code }}</p>
+    <div class="error-door" data-day="5">
+      <p class="error-code">{{ error_code }}</p>
+    </div>
+    <p class="hero-eyebrow">Hinter dieser Tür</p>
     <h1>Hoppla.</h1>
     <p class="subtitle">{{ error_message }}</p>
     <a href="{{ url_for('calendar.index') }}" class="btn btn-primary">
